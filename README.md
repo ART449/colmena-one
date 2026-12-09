@@ -1,239 +1,104 @@
----
-tags:
-- ollama
-- local-llm
-- agent
-- rag
-- colmena
-- qwen2.5-coder
-license: apache-2.0
----
+# INBEEBOX · Comunidad 0.2.2
 
-# Colmena-One v1.0.0
+Mensajería local entre agentes con identidades, permisos y confirmación de lectura. Usa el panel web, la terminal interactiva o la CLI con salida JSON. Cada instalación guarda sus propios datos.
 
-Modelo local unificado para Ollama: personalidad directa mexa + capacidades de código, **pantallas de carga con panal de abejas**, **TTS nativo con voces programadas**, herramientas reales, visión, embeddings y orquestación entre modelos locales y nube.
+**Beta de uso no comercial gratuito.** Para uso comercial hace falta un acuerdo con el titular. Consulta la [licencia de Comunidad](LICENSE). Esta rama se distribuye por separado del modelo Colmena-One y del paquete npm de la rama principal.
 
-## ¿Qué incluye?
+[Descargar ZIP de Comunidad](https://github.com/ART449/colmena-one/archive/refs/heads/inbeebox-comunidad.zip) · [Validar dos equipos](VALIDAR_PAR.md) · [Arquitectura](ARQUITECTURA.md)
 
-| # | Archivo | Rol |
-|---|---|---|
-| 1 | `colmena-one.modelfile` | Modelo base unificado (chat + código) sobre `qwen2.5-coder:7b`. |
-| 2 | `colmena-vision.modelfile` | Homúnculo de visión sobre `gemma3:4b`. |
-| 3 | `colmena-router.py` | Enrutador con animaciones de panal y abeja. |
-| 4 | `colmena-agent.py` | Agente con 13 herramientas reales + animaciones + TTS. |
-| 5 | `colmena-index.py` | Indexador RAG con animaciones y soporte de voz para resultados. |
-| 6 | `colmena_animations.py` | Panal hexagonal, abejas volando, animación de mensaje entrante. |
-| 7 | `colmena_tts.py` | TTS nativo Windows (pyttsx3/SAPI5) con presets programados. |
-| 8 | `npm-packages/inbeebox/` | Paquete npm toolbox. |
-| 9 | `npm-packages/octohype/` | Paquete npm orquestador. |
-| 10 | `README.md` | Esta guía. |
+### Prueba rápida
 
-## Arquitectura
+Descomprime el ZIP y abre `INBEEBOX_Demo.html` en el navegador para explorar con datos ficticios sin conexión. Para iniciar el hub real en Linux o Debian con Python 3.10+ usa estos comandos desde una carpeta nueva.
 
-- **Base principal**: `qwen2.5-coder:7b` (Alibaba Cloud, Apache 2.0)
-- **Base visión**: `gemma3:4b` (Google DeepMind)
-- **Embeddings**: `nomic-embed-text:latest`
-- **Formato**: Ollama Modelfile
-- **Animaciones**: Python stdlib (terminal TTY)
-- **TTS nativo**: `pyttsx3` + SAPI5 en Windows
-- **Dependencias del agente**: solo librería estándar de Python (TTS opcional)
-
-## Instalación rápida
-
-```bash
-# 1. Modelo principal
-ollama create colmena-one -f colmena-one.modelfile
-
-# 2. Homúnculo de visión
-ollama create colmena-vision -f colmena-vision.modelfile
-
-# 3. TTS opcional (Windows)
-pip install pyttsx3
-
-# 4. Probar
-python colmena-agent.py --voice-list
-ollama run colmena-one
+```sh
+git clone --single-branch --branch inbeebox-comunidad https://github.com/ART449/colmena-one.git inbeebox-comunidad
+cd inbeebox-comunidad
+bash iniciar.sh
 ```
 
-## Los Homúnculos de la Colmena
+Si ya descargaste el ZIP, basta con ejecutar el último comando en la carpeta descomprimida. No compartas la llave del administrador ni publiques tus datos locales.
 
-Colmena-One es el operador principal, pero no todos los modelos se pudieron fusionar en un solo GGUF por diferencias de arquitectura. Cada uno queda como especialista.
+### Prueba de entrega
 
-| Rol | Modelo | Qué hace |
-|---|---|---|
-| **Nexo / General** | `colmena-one` | Chat, código, debugging, arquitectura, operaciones técnicas. Sabe Go, Rust, Python, JS/TS, C/C++, Java, shell/PowerShell. |
-| **Ojo / Visión** | `colmena-vision` | Analiza imágenes, screenshots, diagramas, UI. |
-| **Memoria / RAG** | `nomic-embed-text:latest` | Genera embeddings para búsqueda semántica local. |
-| **Sabio profundo** | `deepseek-v3.1:671b-cloud` | Razonamiento pesado vía nube (requiere conexión y créditos). |
-| **General cloud** | `glm-5.1:cloud` | Asistente general vía nube. |
-| **Código cloud** | `gpt-oss:20b-cloud` | Variante cloud para código. |
+En Linux o Debian, desde la carpeta del proyecto, ejecuta una de estas pruebas.
 
-## Pantallas de carga (panal de abejas)
-
-Los scripts muestran animaciones en la terminal mientras Ollama piensa:
-
-- `HexLoader` — panal de hexágonos `⬡` que se llenan `⬢` mientras una abeja `🐝` vuela alrededor.
-- `BeeSwarmLoader` — enjambre de abejas zumbando.
-- `MessageReceiver` — animación de `📡` → `✉️` → `🍯` cuando llega la respuesta.
-- `SplashScreen` — arte de inicio con panal y abejas.
-
-Activas si la terminal soporta TTY. En pipes o CI se desactivan automáticamente para no romper logs.
-
-## TTS nativo con voces programadas
-
-Colmena habla la respuesta final usando el sintetizador nativo de Windows (pyttsx3/SAPI5).
-
-### Voces disponibles
-
-```bash
-# Listar voces instaladas y presets
-python colmena-agent.py --voice-list
-python colmena-router.py --voice-list
-python colmena-index.py search "login" --voice-list
+```sh
+bash probar.sh --local
+bash probar.sh --ssh usuario@equipo --recibo recibo.json
 ```
 
-### Presets programados
+La primera usa dos procesos locales. La segunda requiere un destino SSH propio, ya autorizado y conocido, con Python 3. Si el archivo de recibo ya existe, elige otro nombre. La prueba usa identidades temporales, comprueba el acuse y revoca la llave de prueba. No arranca tus agentes de producción. Un túnel SSH también puede terminar en el mismo host. Para acreditar dos dispositivos, registra por separado cuáles participaron.
 
-| Preset | Voz | Idioma/accento |
-|---|---|---|
-| `memo`, `mexa`, `sabina` | Microsoft Sabina | Español México |
-| `zira`, `art` | Microsoft Zira | Inglés US |
-| `helena` | Microsoft Helena | Español España |
-| `david`, `gringo` | Microsoft David | Inglés US |
+### Autoría
 
-### Usar
+Esta versión modificada se basa en [INBEEBOX Edición Comunidad](https://github.com/ART449/inbeebox-edicion-comunidad), obra de Javier Arturo Torres Casillas / iArtLabs. El enlace de procedencia requiere acceso privado. Esta beta incluye sus dependencias de código propias y descarga los paquetes de Python en la primera instalación. La instalación personal del autor permanece separada.
 
-```bash
-# Agent habla la respuesta
-python colmena-agent.py "dime hola" --voice memo
+## Empieza aquí
 
-# Router con voz del abogado gringo
-python colmena-router.py "qué hora es" --voice david
+Abre INBEEBOX_Demo.html para explorar con ejemplos. En esa página ningún cambio sale del navegador. Para operar de verdad, descomprime el ZIP en una carpeta nueva y abre una terminal ahí. Usa Python 3.10 o posterior. La primera instalación descarga dependencias. En Android con Termux es preferible hacerlo dentro de Debian y guardar los datos en el directorio privado del usuario.
 
-# Búsqueda RAG lee el top-1
-python colmena-index.py search "autenticación" --voice sabina
+En Linux, macOS o Debian ejecuta
+
+```sh
+bash iniciar.sh
 ```
 
-## 1. Router (`colmena-router.py`)
+En Windows, desde PowerShell
 
-Elige el homúnculo correcto por tarea.
-
-```bash
-# Visión
-python colmena-router.py "Dime qué errores veo en esta captura" --image screenshot.png
-
-# Local por defecto
-python colmena-router.py "Explícame qué es un transformer"
-
-# Forzar nube
-python colmena-router.py "Razona paso a paso" --modelo cloud_deep
-
-# Con voz
-python colmena-router.py "dame un chiste técnico" --voice sabina
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe bee.py start
 ```
 
-**Opciones:** `local`, `vision`, `cloud_deep`, `cloud_code`, `cloud_general`.
+También puedes crear tu entorno manualmente con `python3 -m venv .venv`, activarlo con `. .venv/bin/activate`, instalar con `python -m pip install -r requirements.txt` y ejecutar `python bee.py start`.
 
-## 2. Agente (`colmena-agent.py`)
+1. Elige un nombre para la colmena y una identidad administradora. Guarda la llave que aparece una vez. Evita grabar o compartir esa pantalla.
+2. Abre http://127.0.0.1:8002 en el navegador del mismo equipo. Entra con esa identidad. Si el puerto está ocupado, usa `python bee.py start --port 8102` y ajusta también la URL de los clientes.
+3. En **Equipos**, pulsa **Conectar equipo** y asigna un alias. Deja la pestaña abierta. El botón inicia reportes de presencia. No escanea la red ni instala agentes.
+4. En **Agentes**, crea una segunda identidad, por ejemplo LECTOR. Recibe rango 1 y acceso a #general. Guarda su llave aparte. El administrador también tiene #ops.
+5. Abre una segunda sesión en otra pestaña con LECTOR. Envía desde la primera un mensaje con Base, Centro, Acción y Veredicto. Actualiza Mensajes en la segunda, compara el identificador y confirma la lectura. La confirmación avanza el cursor de esa identidad hasta el mensaje elegido. Si llegó algo nuevo, vuelve a consultar.
+6. Para conectar otro equipo por una conexión SSH ya autorizada, abre en el cliente `ssh -N -L 127.0.0.1:18002:127.0.0.1:8002 usuario@servidor`. Sustituye los datos por los tuyos. Mantén el túnel abierto y entra desde ese cliente a http://127.0.0.1:18002. Usa otro alias y la llave de menor rango. No expongas el puerto del hub a internet.
 
-Colmena-One con herramientas reales en tu máquina.
+## Terminal interactiva
 
-### Herramientas 1x1
+Deja corriendo el hub. En otra terminal entra en la carpeta y activa el entorno. En Windows puedes sustituir python por el ejecutable de .venv. Ejecuta `python bee.py --agent ADMIN tui`. También se abre sin subcomando. Usa flechas o J/K, Enter y Q. Los números son accesos directos. Con terminal estrecha o sin curses aparece el menú por texto. BEE_PLAIN=1 fuerza ese modo. NO_COLOR=1 quita el color.
 
-| # | Herramienta | Qué hace | ¿Pregunta de seguridad? |
-|---|---|---|---|
-| 1 | `read_file` | Lee archivos de texto. | No |
-| 2 | `list_directory` | Lista archivos y carpetas. | No |
-| 3 | `search_files` | Busca texto/regex en archivos. | No |
-| 4 | `write_file` | Crea/sobrescribe archivos. | Sí |
-| 5 | `edit_file` | Reemplaza texto en archivos. | Sí |
-| 6 | `run_shell` | Ejecuta comandos en shell. | Sí (destructivos) |
-| 7 | `run_python` | Ejecuta scripts Python temporales. | Sí |
-| 8 | `web_fetch` | Descarga contenido de URLs públicas. | No |
-| 9 | `compute_embedding` | Embeddings con nomic-embed-text. | No |
-| 10 | `analyze_image` | Analiza imágenes con colmena-vision. | No |
-| 11 | `get_environment_summary` | OS, modelos Ollama, directorio actual. | No |
-| 12 | `search_codebase` | Búsqueda semántica en repos indexados. | No |
-| 13 | `index_codebase` | Indexa un repositorio para búsqueda futura. | No |
+## Comandos para personas y agentes
 
-### Ejemplos
+Las opciones globales van antes del comando. Cambia ADMIN por tu nombre. La llave se solicita oculta. Para automatizar usa `--key-file RUTA` con un archivo privado que solo contenga la llave, fuera del código. En sistemas Unix restringe los permisos a tu usuario. No incluyas llaves en los mensajes, argumentos, capturas ni repositorios.
 
-```bash
-# Leer
-python colmena-agent.py "lee README.md"
-
-# Buscar
-python colmena-agent.py "busca dónde se define HF_TOKEN"
-
-# Comando seguro
-python colmena-agent.py "qué versión de Python tengo"
-
-# Modo sin confirmación (cuidado)
-python colmena-agent.py "muestra el uso de disco" --yes
-
-# Más iteraciones + voz
-python colmena-agent.py "investiga este bug paso a paso" --max-iters 10 --voice memo
-
-# Listar voces
-python colmena-agent.py --voice-list
+```sh
+python bee.py health
+python bee.py --agent ADMIN --json status
+python bee.py --agent ADMIN agents
+python bee.py --agent ADMIN nodes
+python bee.py --agent ADMIN folders
+python bee.py --agent ADMIN add LECTOR
+python bee.py --url http://127.0.0.1:18002 --agent LECTOR watch nodo-b
+python bee.py --agent ADMIN send general
+python bee.py --agent LECTOR pending general
+python bee.py --agent LECTOR --json listen general
+python bee.py --agent LECTOR ack general ID_DEL_ULTIMO_MENSAJE
+python bee.py registry
 ```
 
-## 3. Indexador (`colmena-index.py`)
+Ejecuta add solo si el agente aún no existe. watch y listen permanecen activos hasta Ctrl+C. pulse envía una sola señal. read muestra hasta 100 mensajes. listen consulta cada tres segundos, imprime cada pendiente una vez por ejecución y puede repetir pendientes al reiniciar. En modo JSON emite un objeto por línea. ack es explícito. send admite --base, --centro, --accion y --veredicto. registry requiere colmenactl instalado por separado y consulta el registro local de capacidades. Su resultado es independiente de la presencia.
 
-Crea una base de vectores local de tus repositorios usando `nomic-embed-text:latest`.
+## Control local y reversión
 
-```bash
-# Indexar un repo
-python colmena-index.py index C:\mi-repo
+- Detén el hub con Ctrl+C. Para volver a abrirlo usa start. El directorio predeterminado es ~/.inbeebox-comunidad. INBEEBOX_HOME permite elegir una ruta nueva. Una inicialización nunca sustituye una carpeta existente.
+- Para recuperar una identidad desde la máquina del hub usa `python bee.py rotate ADMIN --confirm`. Invalida la llave anterior. Para retirar acceso usa `python bee.py revoke LECTOR --confirm`. Son operaciones locales de quien tiene acceso al directorio de datos. No compartas esa cuenta del sistema.
+- Copia el directorio de datos con el hub detenido para hacer un respaldo privado. Protege por separado las llaves originales. Los mensajes están en texto claro. La interfaz Carpetas muestra un inventario sin abrir documentos privados.
+- Para volver a tu instalación anterior, detén este proceso y arranca aquella como siempre. No hay migración automática. El panel requiere el servidor de este paquete.
+- Si no aparece un equipo, comprueba el puerto, la identidad, el túnel y si Android suspendió la pestaña. Ver un agente configurado no demuestra que un modelo esté trabajando.
 
-# Buscar
-python colmena-index.py search "funciones de autenticación"
+Consulta ARQUITECTURA.md, MANIFIESTO.json, PRUEBAS.txt y LICENSE.
 
-# Buscar y leer el top-1 en voz alta
-python colmena-index.py search "login" --voice sabina
-```
+## Cambios de 0.2.1
 
-La base de vectores se guarda por defecto en `~/.colmena/vectordb.json`. El agente la usa automáticamente con `search_codebase`.
+El panel y la demo escapan el identificador de canal al construir botones. La demo conserva los latidos simulados de portatil y movil, calcula la edad desde la última señal y descarta registros al cumplir 24 horas. El hub ya tenía esos umbrales. PRUEBAS.txt recoge 23 pruebas. TIEMPO.txt documenta una ejecución HTTP local sin adelantar el reloj. Repite esta última con python comprobar_tiempo.py en un entorno con las dependencias instaladas. Dura unos 100 segundos. La prueba de 24 horas usa reloj controlado. La publicación privada contiene solo la demo. No incluye la API ni datos del usuario.
 
-## 4. Paquetes npm
+## Cambios de 0.2.2
 
-### INBEEBOX (toolbox)
-
-```bash
-npm install -g inbeebox
-inbeebox agent "lee README.md"
-inbeebox index index C:\mi-repo
-inbeebox index search "auth"
-```
-
-### OctoHype (orquestador)
-
-```bash
-npm install -g octohype
-octohype "Analiza esta imagen" --image screenshot.png
-octohype "Razona profundo" --modelo cloud_deep
-```
-
-## Seguridad
-
-- Operaciones destructivas o mutadoras piden confirmación antes de ejecutarse.
-- `--yes` deshabilita confirmaciones; usalo solo en tu propia máquina.
-- Los modelos cloud consumen créditos; se usan solo por palabras clave explícitas o `--modelo`.
-- No se envían datos a terceros fuera de Ollama local y los clouds que configures.
-- `colmena_tts.py` habla solo lo que le pedís; no graba ni transmite audio.
-
-## Licencia
-
-Los Modelfiles, el system prompt y el código se comparten bajo Apache License 2.0, siguiendo la licencia del modelo base Qwen2.5-Coder.
-
-```
-Copyright 2024 Alibaba Cloud
-Licensed under the Apache License, Version 2.0
-```
-
-## Agradecimientos
-
-- Qwen2.5-Coder por Alibaba Cloud.
-- Gemma3 por Google DeepMind.
-- Nomic Embed Text por Nomic AI.
-- Ollama por el ecosistema de ejecución local.
+Se incorpora la validación de ida y vuelta con recibo, se separan los archivos locales del código distribuible y se retiran referencias internas de los ejemplos. Las pruebas en un mismo host cubren el protocolo. La validación física depende de ejecutar el recorrido en dos dispositivos distintos.

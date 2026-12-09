@@ -1,0 +1,89 @@
+LICENCIA DE USO — INBEEBOX · Edición Comunidad
+Versión 1.0 — 6 de diciembre de 2026
+
+© 2026 iArtLabs / Javier Arturo Torres Casillas. Todos los derechos reservados.
+
+
+1. DE QUIÉN ES
+
+INBEEBOX es obra de Javier Arturo Torres Casillas ("el Titular"), persona
+física, creada bajo su dirección creativa: la arquitectura, las decisiones de
+diseño y la selección y organización de sus partes son suyas. Él es el único
+dueño del software, de su código, de su diseño, de su documentación y de sus
+nombres. Las herramientas de inteligencia artificial usadas en su elaboración
+fueron instrumentos bajo su control; no son autoras ni titulares de nada.
+
+Esta licencia te presta el uso del software. No te vende ni te cede nada: no
+te hace dueño ni copropietario de INBEEBOX, ni de ninguna parte suya.
+
+
+2. LO QUE SÍ PUEDES HACER, SIN PAGAR
+
+  a) Descargar INBEEBOX e instalarlo en tus propias máquinas y teléfonos.
+  b) Usarlo con tus propios agentes, canales y datos.
+  c) Modificarlo.
+  d) Hacerle un fork y publicar tu versión modificada, si cumples el punto 3.
+
+Lo que corras en tu instalación —tus mensajes, tus agentes, tus llaves— es
+tuyo. El Titular no lo ve, no lo recibe y no lo administra.
+
+
+3. ATRIBUCIÓN: LO QUE TODO FORK O COPIA DEBE LLEVAR
+
+Si publicas o compartes INBEEBOX, entero o modificado:
+
+  a) Conserva esta licencia completa y los avisos de autoría. Tu versión queda
+     bajo estos mismos términos.
+  b) Di, a la vista en el README, que tu versión está basada en INBEEBOX, de
+     Javier Arturo Torres Casillas / iArtLabs, y enlaza el repositorio
+     original del que salió.
+  c) Di que es una versión modificada y no la oficial.
+
+Lo que tú agregues es tuyo. INBEEBOX sigue siendo del Titular.
+
+
+4. LO QUE NO PUEDES HACER
+
+  a) Adjudicarte la creación de INBEEBOX ni de ninguna herramienta de iArtLabs,
+     ni presentarlas como tuyas.
+  b) Quitar o cambiar los avisos de autoría o esta licencia.
+  c) Usar los nombres INBEEBOX o iArtLabs para algo que no venga del Titular.
+  d) Cambiarle la licencia a INBEEBOX o darle a otros más permisos de los que
+     aquí se dan.
+  e) Darle uso comercial sin acuerdo con el Titular (punto 5).
+
+
+5. USO COMERCIAL: SE ACUERDA CON EL TITULAR
+
+Hay uso comercial cuando existe un interés económico de por medio: venderlo,
+cobrar por él, ofrecerlo como producto o como servicio, meterlo dentro de algo
+por lo que se cobra, o que una empresa lo use como parte de su operación o de
+su negocio.
+
+Para eso, y para planes, compra o cualquier permiso que esta licencia no da,
+escribe al Titular:
+
+    javierarturo@iartlabs.lat
+    elricondelgeekdearturo@gmail.com
+
+
+6. SIN GARANTÍA
+
+INBEEBOX se presta tal como está. El Titular no garantiza que funcione para un
+fin en particular ni que esté libre de fallas, y no responde por daños o
+pérdidas derivados de usarlo. Tú decides dónde lo instalas y a qué lo conectas.
+
+
+7. CUÁNDO SE ACABA
+
+Este permiso termina solo si incumples cualquiera de sus puntos. El Titular
+puede cambiar los términos para versiones futuras; la versión que ya tengas se
+sigue rigiendo por la licencia con la que la obtuviste.
+
+
+8. LEY APLICABLE
+
+Esta licencia se rige por las leyes de los Estados Unidos Mexicanos. Cualquier
+controversia se somete a los tribunales competentes de Aguascalientes,
+Aguascalientes, México.
+

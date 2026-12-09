@@ -1,0 +1,28 @@
+test_bad_node (test_comunidad.Comunidad.test_bad_node) ... ok
+test_browser (test_comunidad.Comunidad.test_browser) ... ok
+test_cli_json (test_comunidad.Comunidad.test_cli_json) ... ok
+test_clock (test_comunidad.Comunidad.test_clock) ... ok
+test_delivery_and_cursor (test_comunidad.Comunidad.test_delivery_and_cursor) ... ok
+test_duplicate (test_comunidad.Comunidad.test_duplicate) ... ok
+test_fresh_init_protected (test_comunidad.Comunidad.test_fresh_init_protected) ... ok
+test_health (test_comunidad.Comunidad.test_health) ... ok
+test_incomplete (test_comunidad.Comunidad.test_incomplete) ... ok
+test_invalid_channel_and_secret (test_comunidad.Comunidad.test_invalid_channel_and_secret) ... ok
+test_key (test_comunidad.Comunidad.test_key) ... ok
+test_keyboard (test_comunidad.Comunidad.test_keyboard) ... ok
+test_listen (test_comunidad.Comunidad.test_listen) ... ok
+test_no_cross_channel (test_comunidad.Comunidad.test_no_cross_channel) ... ok
+test_no_escalation (test_comunidad.Comunidad.test_no_escalation) ... ok
+test_origin (test_comunidad.Comunidad.test_origin) ... ok
+test_plain_client_rejects_remote (test_comunidad.Comunidad.test_plain_client_rejects_remote) ... ok
+test_rotation_revocation (test_comunidad.Comunidad.test_rotation_revocation) ... ok
+test_start (test_comunidad.Comunidad.test_start) ... ok
+test_tui (test_comunidad.Comunidad.test_tui) ... ok
+test_two_aliases (test_comunidad.Comunidad.test_two_aliases) ... ok
+test_demo (test_publicacion.Publicacion.test_demo) ... ok
+test_misma_interfaz (test_publicacion.Publicacion.test_misma_interfaz) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 7.256s
+
+OK

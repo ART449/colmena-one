@@ -1,0 +1,4 @@
+{"agent": "ADMIN", "node": "equipo-a", "seconds": 0, "state": "reciente"}
+{"agent": "ADMIN", "node": "equipo-a", "seconds": 89, "state": "reciente"}
+{"agent": "ADMIN", "node": "equipo-a", "seconds": 90, "state": "sin señal reciente"}
+{"agent": "ADMIN", "node": "equipo-a", "seconds": 100, "state": "sin señal reciente"}

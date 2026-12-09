@@ -1,0 +1,18 @@
+{
+  "nombre": "INBEEBOX Comunidad",
+  "version": "0.2.2-beta",
+  "autor_original": "Javier Arturo Torres Casillas / iArtLabs",
+  "origen": "https://github.com/ART449/inbeebox-edicion-comunidad",
+  "tipo": "Variante experimental independiente para evaluación",
+  "licencia": "LICENSE",
+  "interfaces": [
+    "panel web adaptable",
+    "terminal interactiva",
+    "CLI JSON"
+  ],
+  "inicio": "python bee.py start",
+  "datos": "INBEEBOX_HOME",
+  "red": "127.0.0.1",
+  "prueba": "python -m unittest -v",
+  "validacion": "VALIDAR_PAR.md"
+}

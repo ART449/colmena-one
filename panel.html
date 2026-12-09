@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>INBEEBOX · Comunidad</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #18211f;
+      --muted: #566461;
+      --line: #dce2dc;
+      --paper: #f5f6f1;
+      --gold: #ffc546;
+      --green: #08704e;
+      --white: white;
+      color: var(--ink);
+      background: var(--paper);
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    body,
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-weight: 620;
+      min-height: 44px;
+    }
+    button:hover {
+      filter: brightness(0.95);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    button svg,
+    .brand svg {
+      vertical-align: middle;
+      margin-right: 9px;
+    }
+    svg {
+      flex: none;
+    }
+    button:focus-visible,
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 3px solid #2487cd;
+      outline-offset: 2px;
+    }
+    .primary {
+      background: var(--gold);
+      border-color: #edb638;
+      color: #19201e;
+    }
+    .dark {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+    .plain {
+      border: none;
+      background: transparent;
+    }
+    .tiny,
+    small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .cap {
+      font:
+        650 11px/1.5 ui-monospace,
+        monospace;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .row,
+    .between,
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .between {
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 19px;
+      letter-spacing: 1.2px;
+      font-weight: 850;
+      gap: 0;
+    }
+    .rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 230px;
+      background: #17221f;
+      color: white;
+      padding: 29px 17px 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+    .rail .brand {
+      padding: 0 8px;
+    }
+    .rail .cap {
+      color: #a6b4ac;
+      margin: 36px 14px 13px;
+    }
+    .rail button {
+      text-align: left;
+      width: 100%;
+      background: none;
+      border: 0;
+      color: #d7dfda;
+      margin: 2px 0;
+      font-weight: 520;
+      padding: 13px;
+    }
+    .rail button[aria-current="page"] {
+      color: #ffcf5e;
+      background: #3a3825;
+    }
+    .rail button:hover {
+      background: #34413b;
+    }
+    .rail footer {
+      margin-top: auto;
+      padding: 22px 12px 0;
+      color: #bdc8c1;
+      font-size: 12px;
+    }
+    .rail footer b {
+      color: white;
+    }
+    .rail footer button {
+      padding-left: 0;
+    }
+    .app {
+      margin-left: 230px;
+    }
+    .top {
+      border-bottom: 1px solid var(--line);
+      padding: 16px 4%;
+      background: white;
+      min-height: 70px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #e0f3e9;
+      color: #066140;
+      border-radius: 30px;
+      font-weight: 650;
+      font-size: 12px;
+      padding: 5px 10px;
+    }
+    .tag:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    .dim {
+      background: #ecefea;
+      color: #56625c;
+    }
+    .warn {
+      background: #fff0c5;
+      color: #805100;
+    }
+    .avatar {
+      display: inline-grid;
+      place-items: center;
+      background: #eef1e9;
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .wrap {
+      max-width: 1360px;
+      margin: auto;
+      padding: 32px 4% 60px;
+    }
+    h1 {
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -1.4px;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.45px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    p {
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    }
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .card {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 17px;
+      padding: 21px;
+      min-width: 0;
+      box-shadow: 0 2px 3px #13231604;
+      overflow-wrap: anywhere;
+    }
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-weight: 500;
+      width: 100%;
+    }
+    .stat strong {
+      display: block;
+      font-size: 31px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+    .tile {
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      width: 48px;
+      height: 48px;
+      flex: none;
+      background: #ffedbc;
+    }
+    .tile svg {
+      margin: 0;
+    }
+    .mint {
+      background: #dff2e8;
+    }
+    .blue {
+      background: #e6eafa;
+    }
+    .item {
+      padding: 16px 0;
+      border-bottom: 1px solid #e7ebe6;
+    }
+    .item:last-child {
+      border: 0;
+      padding-bottom: 0;
+    }
+    .link {
+      padding: 6px 0;
+      border: 0;
+      background: none;
+      color: #16664b;
+      font-size: 14px;
+    }
+    .map {
+      margin: 17px 0 0;
+      border-radius: 13px;
+      background:
+        radial-gradient(#d7ded5 1px, transparent 1px) 0 0/17px 17px,
+        #f6f8f3;
+      overflow: hidden;
+    }
+    .map svg {
+      display: block;
+      width: 100%;
+      max-height: 285px;
+    }
+    .empty {
+      text-align: center;
+      padding: 34px 14px;
+    }
+    .empty p {
+      margin: 10px 0 16px;
+    }
+    .bubble {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-top: 10px;
+      font: 14px/1.65 system-ui;
+    }
+    .count {
+      background: #ffedbd;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .stack > * + * {
+      margin-top: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    input,
+    textarea,
+    select {
+      display: block;
+      width: 100%;
+      background: white;
+      border: 1px solid #aebbb4;
+      border-radius: 9px;
+      padding: 11px;
+      margin-top: 5px;
+      min-width: 0;
+    }
+    textarea {
+      resize: vertical;
+    }
+    dialog,
+    .login {
+      width: min(92vw, 460px);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 28px;
+      background: white;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    dialog::backdrop {
+      background: #10191499;
+    }
+    .login {
+      margin: 9vh auto;
+      box-shadow: 0 16px 80px #24393113;
+    }
+    .login .brand {
+      background: #18221f;
+      color: white;
+      padding: 17px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+    }
+    .notice {
+      padding: 12px 16px;
+      background: #fff0bf;
+      border-radius: 10px;
+      margin: 12px 0;
+      color: #624305;
+      overflow-wrap: anywhere;
+    }
+    .mobile {
+      display: none;
+    }
+    code,
+    pre {
+      font:
+        13px/1.6 ui-monospace,
+        monospace;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    pre {
+      padding: 14px;
+      border-radius: 10px;
+      background: #eef1ea;
+    }
+    .full {
+      width: 100%;
+    }
+    .sp {
+      margin-top: 22px;
+    }
+    .error {
+      color: #922f21;
+    }
+    .title {
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .scroll {
+      max-height: 510px;
+      overflow: auto;
+    }
+    .sub {
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .round {
+      padding: 9px 11px;
+    }
+    .round svg {
+      margin: 0;
+    }
+    .no {
+      display: none !important;
+    }
+    @media (max-width: 1050px) {
+      .rail {
+        width: 194px;
+        padding-inline: 10px;
+      }
+      .app {
+        margin-left: 194px;
+      }
+      .grid:not(.stats) {
+        grid-template-columns: 1fr;
+      }
+      .stat {
+        gap: 8px;
+        padding: 15px;
+      }
+      .tile {
+        width: 36px;
+        height: 36px;
+      }
+      .stat small {
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 760px) {
+      .rail {
+        display: none;
+        z-index: 4;
+        width: min(83vw, 300px);
+        box-shadow: 0 0 0 100vw #14211daa;
+      }
+      .rail.open {
+        display: flex;
+      }
+      .app {
+        margin: 0;
+      }
+      .mobile {
+        display: inline-flex;
+        align-items: center;
+      }
+      .top {
+        padding: 10px 4%;
+        gap: 6px;
+      }
+      .wrap {
+        padding-top: 22px;
+      }
+      .grid {
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .stats {
+        gap: 7px;
+      }
+      .stat {
+        display: block;
+        padding: 12px 9px;
+        border-radius: 13px;
+      }
+      .stat strong {
+        font-size: 25px;
+        margin: 6px 0 2px;
+      }
+      .stat small {
+        display: block;
+        line-height: 1.3;
+      }
+      .card:not(.stat) {
+        padding: 16px;
+      }
+      .hide {
+        display: none;
+      }
+      .row,
+      .between {
+        gap: 8px;
+      }
+      .hero > .row {
+        width: 100%;
+        margin-top: 8px;
+      }
+      .hero > .row button {
+        flex: auto;
+        font-size: 14px;
+        padding: 10px;
+      }
+      .brand {
+        font-size: 17px;
+      }
+      .top .cap {
+        font-size: 10px;
+      }
+      .map {
+        margin-inline: -6px;
+      }
+      .top .tag {
+        font-size: 11px;
+      }
+      input,
+      textarea,
+      select {
+        font-size: 16px;
+      }
+      .login {
+        margin: 5vh auto;
+        padding: 22px;
+      }
+    }
+  </style>
+  <div id="root"></div>
+  <dialog id="dlg"></dialog>
+  <script>
+    "use strict";
+    const DEMO = false;
+    const $ = (id) => document.getElementById(id),
+      esc = (x) =>
+        String(x ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+    const paths = {
+      home: "M3 11 12 3l9 8v10h-6v-7H9v7H3Z",
+      nodes: "M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4",
+      agents:
+        "M15 21v-2a6 6 0 0 0-12 0v2M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M16 4q6 3 0 7M17 14q5 1 4 7",
+      chat: "M3 4h18v13H9l-6 4zM7 9h10M7 13h6",
+      folder: "M2 5h8l2 3h10v12H2Z",
+      help: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01",
+      plus: "M12 4v16M4 12h16",
+      refresh: "M20 10a8 8 0 1 0-1 7M20 4v6h-6",
+      menu: "M3 6h18M3 12h18M3 18h18",
+      exit: "M10 4H4v16h6M9 12h12m-5-5 5 5-5 5",
+      edit: "M4 16 16 4l4 4L8 20H4zM14 6l4 4",
+      pc: "M3 4h18v13H3zM8 21h8M12 17v4",
+      close: "M5 5l14 14M19 5 5 19",
+      arrow: "M4 12h15m-6-6 6 6-6 6",
+      signal: "M3 19v-3m6 3V12m6 7V8m6 11V4",
+    };
+    const icon = (n, w = 20) =>
+      '<svg aria-hidden="true" width="' +
+      w +
+      '" height="' +
+      w +
+      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+      paths[n] +
+      '"/></svg>';
+    const bee =
+        '<svg width="34" height="36" viewBox="0 0 44 48" aria-hidden="true"><path fill="#ffc546" d="M22 1 43 13v22L22 47 1 35V13Z"/><g fill="#18221f"><path d="M20 23Q7 26 9 15q10-2 11 8m4 0q13 3 11-8-10-2-11 8M15 26h14v4H15zm1 6h12l-6 6z"/><circle cx="22" cy="18" r="3"/></g></svg>',
+      brand = '<div class="brand">' + bee + "INBEEBOX</div>";
+    const pages = {
+      home: "Resumen",
+      nodes: "Equipos",
+      agents: "Agentes",
+      chat: "Mensajes",
+      folder: "Carpetas",
+      help: "Primeros pasos",
+    };
+    const btn = (a, t, cl = "", i = "") =>
+        '<button class="' +
+        cl +
+        '" data-a="' +
+        esc(a) +
+        '">' +
+        (i ? icon(i) : "") +
+        t +
+        "</button>",
+      tag = (t, cl = "") =>
+        '<span class="tag ' + cl + '">' + esc(t) + "</span>",
+      empty = (title, desc, action = "") =>
+        '<div class="empty"><h3>' +
+        title +
+        "</h3><p>" +
+        desc +
+        "</p>" +
+        action +
+        "</div>";
+    let agent = "",
+      key = "",
+      s = null,
+      view = "home",
+      channel = "general",
+      messages = [],
+      timer,
+      report = "",
+      last = "",
+      notice = "",
+      busy = false,
+      epoch = 0,
+      filter = "",
+      online = false;
+    const demoData = {
+      title: "Colmena del taller",
+      me: "ADMIN",
+      admin: true,
+      nodes: [
+        ["portatil", "CODIGO", 6, true],
+        ["movil", "ASISTENTE", 18, true],
+        ["estudio", "REVISION", 145, false],
+      ].map(([node, agent, seconds, live]) => ({
+        node, agent, at: Date.now() - seconds * 1000,
+        live,
+      })),
+      agents: ["ADMIN", "CODIGO", "ASISTENTE", "REVISION"].map((name, i) => ({
+        name,
+        rank: i ? 1 : 5,
+        channels: i ? ["general"] : ["general", "ops"],
+        enrolled: true,
+      })),
+      channels: [
+        { name: "general", total: 2, unread: 2 },
+        { name: "ops", total: 0, unread: 0 },
+      ],
+      folders: ["colmena.json", "members.json", "channels/", ".state/"].map(
+        (path, i) => ({
+          path,
+          detail: [
+            "Nombre de la colmena",
+            "Agentes y permisos",
+            "Mensajes por canal",
+            "Huellas y lecturas",
+          ][i],
+          exists: true,
+        }),
+      ),
+    };
+    let sample = [
+      "Probé la conexión desde el teléfono.",
+      "La revisión del instalador está lista.",
+    ].map((x, i) => ({
+      id: "demo-" + i,
+      channel: "general",
+      sender: i ? "REVISION" : "ASISTENTE",
+      timestamp: new Date().toISOString(),
+      content:
+        "BASE: Prueba local\nCENTRO: Equipo de ejemplo\nACCION: " +
+        x +
+        "\nVEREDICTO: Revisado",
+    }));
+    function simulate(op, d) {
+      let c = demoData.channels.find((x) => x.name === d.channel);
+      if (op === "status") {
+        const now = Date.now();
+        for (const n of demoData.nodes) {
+          const elapsed = Math.max(0, now - n.at);
+          if (n.live) n.at += Math.floor(elapsed / 30000) * 30000;
+          n.seconds = Math.max(0, Math.floor((now - n.at) / 1000));
+          n.state = n.seconds < 90 ? "reciente" : "sin señal reciente";
+        }
+        demoData.nodes = demoData.nodes.filter(n => n.seconds < 86400)
+          .sort((a,b) => b.at - a.at);
+        return demoData;
+      }
+      if (op === "read") return sample.filter((x) => x.channel === d.channel);
+      if (op === "ack") c.unread = 0;
+      if (op === "send") {
+        sample.push({
+          ...d,
+          id: "demo-" + sample.length,
+          sender: "ADMIN",
+          timestamp: new Date().toISOString(),
+          content: fields.map((f) => f.toUpperCase() + ": " + d[f]).join("\n"),
+        });
+        c.total++;
+        c.unread++;
+      }
+      if (op === "pulse") {
+        demoData.nodes = demoData.nodes.filter(
+          (x) => x.node !== d.node || x.agent !== "ADMIN",
+        );
+        demoData.nodes.unshift({ node: d.node, agent: "ADMIN", at: Date.now(), live: false, seconds: 0 });
+      }
+      if (op === "add") {
+        if (demoData.agents.some((x) => x.name === d.name.toUpperCase()))
+          throw Error("El agente ya existe.");
+        demoData.agents.push({
+          name: d.name.toUpperCase(),
+          rank: 1,
+          enrolled: true,
+          channels: ["general"],
+        });
+        return { agent: d.name, key: "EJEMPLO · sin credenciales reales" };
+      }
+      return {};
+    }
+    async function api(op, d = {}) {
+      if (DEMO) return simulate(op, d);
+      let r;
+      try {
+        r = await fetch("/api", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Agent": agent,
+            "X-Agent-Key": key,
+          },
+          body: JSON.stringify({ op, ...d }),
+          signal: AbortSignal.timeout(6500),
+          redirect: "error",
+        });
+      } catch {
+        throw Error(
+          "Sin respuesta del hub. Revisa la conexión y vuelve a consultar antes de repetir un envío.",
+        );
+      }
+      let v = await r.json();
+      if (r.status === 401 && s) {
+        login();
+        $("error").textContent =
+          "La llave dejó de ser válida. Vuelve a entrar.";
+      }
+      if (!r.ok) throw Error(v.detail || "Operación rechazada");
+      return v;
+    }
+    function login() {
+      clearInterval(timer);
+      epoch++;
+      agent = key = report = notice = "";
+      s = null;
+      messages = [];
+      view = "home";
+      channel = "general";
+      $("dlg").close();
+      $("dlg").innerHTML = "";
+      $("root").innerHTML =
+        '<main class="login stack">' +
+        brand +
+        '<div class="cap">Edición Comunidad · 0.2.2</div><h1>Entra a tu colmena</h1><p>Usa la identidad que creaste en este hub.</p><form id="login" class="stack"><label>Agente<input name="agent" required autocomplete="username" placeholder="ADMIN"></label><label>Llave del agente<input type="password" name="key" required autocomplete="off"></label><button class="primary full">Entrar al panel</button></form><div id="error" role="alert" class="error"></div><details><summary>¿Es tu primera vez?</summary><p>Al crear la colmena, la terminal te mostró una llave. Si te invitó otra persona, pídele tu propia identidad. La sesión termina al cerrar o recargar esta pestaña.</p></details></main>';
+    }
+    function shell() {
+      $("root").innerHTML =
+        '<aside class="rail" id="rail">' +
+        brand +
+        '<button class="mobile" data-a="menu">Cerrar menú ×</button><div class="cap">Mi colmena</div><nav>' +
+        Object.entries(pages)
+          .filter(([n]) => n !== "folder" || s.admin)
+          .map(([n, t]) => btn(n, t, "", n))
+          .join("") +
+        "</nav><footer><b>Edición Comunidad</b><br>iArtLabs · v0.2.2" +
+        btn("exit", DEMO ? "Reiniciar ejemplo" : "Cerrar sesión", "", "exit") +
+        '</footer></aside><div class="app"><header class="top between"><div class="row"><button data-a="menu" class="mobile round" aria-label="Abrir navegación">' +
+        icon("menu") +
+        '</button><b class="title">' +
+        esc(s.title) +
+        '</b><span class="hide tiny"> / &nbsp; Comunidad</span></div><div class="row"><span id="health"></span><span class="avatar">' +
+        esc(s.me.slice(0, 2)) +
+        '</span><b class="hide tiny">' +
+        esc(s.me) +
+        '</b></div></header><main class="wrap">' +
+        (DEMO
+          ? '<div class="notice"><b>Demostración interactiva</b> · Datos ficticios. Todo se reinicia al recargar.</div>'
+          : "") +
+        '<div id="notice" role="status"></div><div id="body"></div></main></div>';
+    }
+    const age = (n) =>
+      n < 60
+        ? n + " s"
+        : n < 3600
+          ? Math.floor(n / 60) + " min"
+          : Math.floor(n / 3600) + " h";
+    function item(left, right = "") {
+      return (
+        '<div class="item between"><div class="title">' +
+        left +
+        "</div>" +
+        right +
+        "</div>"
+      );
+    }
+    function tile(i, cl = "") {
+      return '<span class="tile ' + cl + '">' + icon(i, 24) + "</span>";
+    }
+    function nodeRow(n) {
+      return item(
+        '<div class="row">' +
+          tile("pc", "mint") +
+          "<div><b>" +
+          esc(n.node) +
+          '</b><p class="sub">' +
+          esc(n.agent) +
+          " · hace " +
+          age(n.seconds) +
+          "</p></div></div>",
+        tag(
+          n.seconds < 90 ? "Reciente" : "Sin señal reciente",
+          n.seconds < 90 ? "" : "dim",
+        ),
+      );
+    }
+    function map() {
+      let ns = s.nodes.slice(0, 4),
+        x = 240,
+        y = 104,
+        spots = {
+          1: [[394, 104]],
+          2: [
+            [94, 136],
+            [386, 136],
+          ],
+          3: [
+            [86, 70],
+            [394, 70],
+            [240, 195],
+          ],
+          4: [
+            [86, 53],
+            [394, 53],
+            [86, 173],
+            [394, 173],
+          ],
+        }[ns.length];
+      if (!ns.length)
+        return empty(
+          "Tu hub está listo",
+          "Reporta este equipo para verlo aquí.",
+          btn("report", "Reportar equipo", "primary", "signal"),
+        );
+      return (
+        '<div class="map"><svg viewBox="0 0 480 252" role="img" aria-label="Mapa de las últimas señales recibidas">' +
+        ns
+          .map(
+            (n, i) =>
+              '<path d="M240 104 L' +
+              spots[i].join(" ") +
+              '" fill="none" stroke="' +
+              (n.seconds < 90 ? "#379475" : "#959f99") +
+              '" stroke-width="2" stroke-dasharray="' +
+              (n.seconds < 90 ? "0" : "6 6") +
+              '"/>',
+          )
+          .join("") +
+        '<circle cx="240" cy="104" r="47" fill="#ffcd5430"/><circle cx="240" cy="104" r="36" fill="#17221f"/><g transform="translate(223,86)">' +
+        bee +
+        '</g><text x="240" y="110" text-anchor="middle" font-size="15" font-weight="700" opacity="0">Hub</text>' +
+        ns
+          .map(
+            (n, i) =>
+              '<g transform="translate(' +
+              spots[i].join(" ") +
+              ')"><circle r="25" fill="white" stroke="#c9d2ca"/><g transform="translate(-12,-12)">' +
+              icon("pc", 24) +
+              '</g><circle cx="18" cy="-17" r="7" stroke="white" stroke-width="3" fill="' +
+              (n.seconds < 90 ? "#11885b" : "#87918c") +
+              '"/><text y="44" text-anchor="middle" font-size="15" font-weight="650">' +
+              esc(n.node.length > 14 ? n.node.slice(0, 12) + "…" : n.node) +
+              "</text></g>",
+          )
+          .join("") +
+        "</svg></div>"
+      );
+    }
+    function card(title, body, action = "") {
+      return (
+        '<section class="card"><div class="between"><h2>' +
+        title +
+        "</h2>" +
+        action +
+        "</div>" +
+        body +
+        "</section>"
+      );
+    }
+    function stat(v, t, n, i, cl) {
+      return (
+        '<button class="card stat" data-a="' +
+        v +
+        '">' +
+        tile(i, cl) +
+        "<span><strong>" +
+        n +
+        "</strong><small>" +
+        t +
+        "</small></span></button>"
+      );
+    }
+    function head(t, sub, actions = "") {
+      return (
+        '<div class="between hero"><div><h1>' +
+        t +
+        "</h1><p>" +
+        sub +
+        '</p></div><div class="row">' +
+        actions +
+        "</div></div>"
+      );
+    }
+    const channelRow = (c) =>
+      item(
+        "<b># " +
+          esc(c.name) +
+          '</b><p class="sub">' +
+          c.total +
+          " mensajes · " +
+          c.unread +
+          " pendientes</p>",
+        btn("ch-" + c.name, "Abrir", "link", "arrow"),
+      );
+    function home() {
+      return (
+        head(
+          "Resumen",
+          "Última consulta · " + last,
+          btn(
+            "report",
+            report ? "Detener señal" : "Conectar equipo",
+            "",
+            "nodes",
+          ) + btn("compose", "Nuevo mensaje", "primary", "edit"),
+        ) +
+        '<div class="grid stats">' +
+        stat(
+          "nodes",
+          "Señales recientes",
+          s.nodes.filter((n) => n.seconds < 90).length,
+          "signal",
+          "mint",
+        ) +
+        stat("agents", "Agentes visibles", s.agents.length, "agents", "blue") +
+        stat(
+          "chat",
+          "Por leer",
+          s.channels.reduce((a, c) => a + c.unread, 0),
+          "chat",
+          "",
+        ) +
+        '</div><div class="grid">' +
+        card(
+          "Mapa de la colmena",
+          map() +
+            '<p class="sub sp">El centro es el hub. Hasta cuatro señales. La línea punteada indica 90 s o más sin reporte.</p>',
+          btn("nodes", "Ver equipos", "link"),
+        ) +
+        card(
+          "Últimas señales",
+          s.nodes.slice(0, 4).map(nodeRow).join("") ||
+            empty(
+              "Sin reportes",
+              "Al conectar un equipo aparecerán su alias, agente y última señal.",
+            ),
+          '<button class="round" aria-label="Actualizar" data-a="refresh">' +
+            icon("refresh") +
+            "</button>",
+        ) +
+        '</div><div class="grid">' +
+        card("Canales", s.channels.map(channelRow).join("")) +
+        card(
+          "Primeros pasos",
+          '<p class="sp">Conecta un segundo equipo con su propia identidad y comprueba la entrega de un mensaje.</p>' +
+            btn("help", "Abrir guía", "link", "arrow"),
+        ) +
+        "</div>"
+      );
+    }
+    function draw() {
+      if (!s) return;
+      document
+        .querySelectorAll("nav button")
+        .forEach((b) =>
+          b.setAttribute(
+            "aria-current",
+            b.dataset.a === view ? "page" : "false",
+          ),
+        );
+      $("health").innerHTML = tag(
+        DEMO ? "Ejemplo" : online ? "Hub · " + last : "Datos anteriores",
+        DEMO ? "warn" : online ? "" : "dim",
+      );
+      $("notice").innerHTML = notice
+        ? '<div class="notice">' + esc(notice) + "</div>"
+        : "";
+      let html = "";
+      if (view === "home") html = home();
+      if (view === "nodes")
+        html =
+          head(
+            "Equipos",
+            "Cada fila corresponde a un alias y un agente. " +
+              (s.admin ? "Ves toda la colmena." : "Solo ves tus señales."),
+            btn("refresh", "Actualizar", "", "refresh") +
+              btn(
+                "report",
+                report ? "Detener " + esc(report) : "Conectar equipo",
+                "primary",
+                "plus",
+              ),
+          ) +
+          '<div class="grid">' +
+          card(
+            "Señales recibidas",
+            s.nodes.map(nodeRow).join("") ||
+              empty("Sin señales", "Inicia un reporte desde este equipo."),
+          ) +
+          card(
+            "Cómo leer el estado",
+            '<p class="sp">Una señal reciente confirma que un cliente presentó una llave válida hace menos de 90 segundos. El alias lo elige quien reporta.</p><p class="sp">La pestaña debe seguir abierta. En segundo plano, el teléfono puede pausar los reportes. Al reiniciar el hub se limpia esta lista.</p>' +
+              btn("help", "Conectar otro dispositivo", "link"),
+          ) +
+          "</div>";
+      if (view === "agents")
+        html =
+          head(
+            "Agentes",
+            "Una identidad puede reportar desde varios equipos.",
+            s.admin ? btn("add", "Crear agente", "primary", "plus") : "",
+          ) +
+          '<section class="card sp">' +
+          s.agents
+            .map((a) =>
+              item(
+                "<b>" +
+                  esc(a.name) +
+                  "</b><p>Rango " +
+                  a.rank +
+                  " · " +
+                  a.channels.map((x) => "#" + esc(x)).join(" · ") +
+                  "</p>",
+                tag(
+                  a.enrolled ? "Llave vigente" : "Sin llave",
+                  a.enrolled ? "" : "dim",
+                ),
+              ),
+            )
+            .join("") +
+          "</section>";
+      if (view === "folder")
+        html =
+          head(
+            "Carpetas del hub",
+            "Inventario de la instalación. Los valores privados permanecen en el servidor.",
+          ) +
+          '<section class="card sp"><code>INBEEBOX_HOME · por defecto ~/.inbeebox-comunidad</code>' +
+          s.folders
+            .map((f) =>
+              item(
+                "<b>" + esc(f.path) + "</b><p>" + esc(f.detail) + "</p>",
+                tag(f.exists ? "Presente" : "Ausente", f.exists ? "" : "dim"),
+              ),
+            )
+            .join("") +
+          "</section>";
+      if (view === "chat")
+        html =
+          head(
+            "Mensajes",
+            "Actualiza para ver mensajes nuevos. Abrir conserva los pendientes.",
+            btn("refresh", "Actualizar", "", "refresh") +
+              btn("compose", "Nuevo mensaje", "primary", "edit"),
+          ) +
+          '<div class="grid"><section class="card"><div class="between"><h2># ' +
+          esc(channel) +
+          "</h2>" +
+          (messages.length
+            ? btn("ack", "Marcar hasta el último como leído")
+            : "") +
+          '</div><p class="sub">Últimos 100, del más reciente al más antiguo. Confirmar incluye los anteriores.</p>' +
+          [...messages]
+            .reverse()
+            .map((m) =>
+              item(
+                "<b>" +
+                  esc(m.sender) +
+                  "</b> · <small>" +
+                  esc(new Date(m.timestamp).toLocaleString()) +
+                  '</small><div class="bubble">' +
+                  esc(m.content) +
+                  "</div><small>" +
+                  esc(m.id) +
+                  "</small>",
+              ),
+            )
+            .join("") +
+          (!messages.length
+            ? empty(
+                "Canal vacío",
+                "Escribe el primer mensaje para probar la entrega.",
+              )
+            : "") +
+          "</section>" +
+          card("Canales", s.channels.map(channelRow).join("")) +
+          "</div>";
+      if (view === "help")
+        html =
+          head(
+            "Primeros pasos",
+            "Prueba el recorrido completo en tu propia red.",
+          ) +
+          '<section class="card stack sp"><h2>1 · Identifica el equipo</h2><p>En Equipos, elige Conectar equipo. Asigna un alias y mantén abierta la pestaña. Cada 30 segundos enviará una señal.</p><h2>2 · Prepara otra identidad</h2><p>Desde una cuenta de rango 5, abre Agentes y crea un nombre. Guarda la llave en privado. El nuevo agente tendrá acceso a #general.</p><h2>3 · Entra desde otro equipo</h2><p>Si ya tienes SSH autorizado, sustituye usuario y servidor en este ejemplo. Deja el túnel abierto en el segundo equipo.</p><pre>ssh -N -L 127.0.0.1:18002:127.0.0.1:8002 usuario@servidor</pre><p>En ese equipo abre http://127.0.0.1:18002 e inicia sesión con la nueva llave. Usa otro alias. Mantén el hub en localhost.</p><h2>4 · Comprueba la entrega</h2><p>Envía un mensaje a #general. En el otro equipo abre Mensajes, actualiza y compara el identificador antes de marcarlo como leído.</p><h2>También desde terminal</h2><pre>python bee.py --agent ADMIN tui\npython bee.py --agent ADMIN --json nodes</pre></section>';
+      const active = document.activeElement?.closest("#body button")?.dataset.a;
+      $("body").innerHTML = html;
+      if (active)
+        Array.from($("body").querySelectorAll("button"))
+          .find((b) => b.dataset.a === active)
+          ?.focus({ preventScroll: true });
+    }
+    const fields = ["base", "centro", "accion", "veredicto"];
+    function modal(t, body) {
+      let el = $("dlg");
+      el.innerHTML =
+        '<div class="between"><h2>' +
+        t +
+        '</h2><button class="round" data-a="close" aria-label="Cerrar">' +
+        icon("close") +
+        "</button></div>" +
+        body +
+        '<p class="error sp" id="error" role="alert"></p>';
+      if (!el.open) el.showModal();
+    }
+    function form(id, t, body, submit) {
+      modal(
+        t,
+        '<form id="' +
+          id +
+          '" class="stack sp">' +
+          body +
+          '<button class="primary full">' +
+          submit +
+          "</button></form>",
+      );
+    }
+    function fail(e) {
+      let el = $("error");
+      if (el && ($("dlg").open || !s)) el.textContent = e.message;
+      else {
+        notice = e.message;
+        draw();
+      }
+    }
+    let seq = 0,
+      heartbeat = 0;
+    async function refresh() {
+      let id = ++seq,
+        g = epoch,
+        old = view,
+        which = channel;
+      try {
+        let data = await api("status"),
+          rows = old === "chat" ? await api("read", { channel: which }) : [];
+        if (g !== epoch || id !== seq) return;
+        s = data;
+        messages = rows;
+        online = true;
+        last = new Date().toLocaleTimeString();
+        if (!$("body")) shell();
+        draw();
+      } catch (e) {
+        if (g !== epoch || id !== seq) return;
+        online = false;
+        fail(e);
+      }
+    }
+    async function tick() {
+      if (!s) return;
+      let g = epoch;
+      if (
+        !DEMO &&
+        view !== "home" &&
+        view !== "nodes" &&
+        !busy &&
+        !$("dlg").open
+      ) {
+        try {
+          const info = await api("status");
+          if (g !== epoch) return;
+          const n = info.channels.reduce((t, c) => t + c.unread, 0);
+          $("health").innerHTML = tag(
+            n + " por leer · " + new Date().toLocaleTimeString(),
+          );
+        } catch (e) {
+          if (g !== epoch) return;
+          $("health").innerHTML = tag("Sin conexión", "warn");
+        }
+      }
+      if (report && Date.now() - heartbeat >= 29000) {
+        heartbeat = Date.now();
+        try {
+          await api("pulse", { node: report });
+        } catch (e) {
+          if (g !== epoch) return;
+          report = "";
+          notice = "Se detuvo la señal. " + e.message;
+        }
+      }
+      if (
+        g === epoch &&
+        !busy &&
+        !$("dlg").open &&
+        ["home", "nodes"].includes(view)
+      )
+        await refresh();
+    }
+    function start() {
+      clearInterval(timer);
+      timer = setInterval(tick, 10000);
+    }
+    document.addEventListener("click", async (e) => {
+      let b = e.target.closest("[data-a]");
+      if (!b || busy) return;
+      let a = b.dataset.a;
+      notice = "";
+      if (a === "close") {
+        $("dlg").close();
+        $("dlg").innerHTML = "";
+        return;
+      }
+      if (a === "menu") {
+        $("rail").classList.toggle("open");
+        return;
+      }
+      $("rail")?.classList.remove("open");
+      if (a === "exit") {
+        if (DEMO) location.reload();
+        else login();
+        return;
+      }
+      if (pages[a] || a.startsWith("ch-")) {
+        if (a.startsWith("ch-")) {
+          channel = a.slice(3);
+          view = "chat";
+        } else view = a;
+        messages = [];
+        draw();
+        window.scrollTo(0, 0);
+        await refresh();
+        return;
+      }
+      if (a === "refresh") {
+        await refresh();
+        return;
+      }
+      if (a === "report") {
+        if (report) {
+          report = "";
+          notice =
+            "Reporte detenido. La última señal seguirá visible hasta que caduque.";
+          draw();
+          return;
+        }
+        form(
+          "pulse",
+          "Conectar este equipo",
+          '<p>Publica una señal cada 30 segundos con tu identidad. Deja abierta esta pestaña. Para otro dispositivo, abre la guía.</p><label>Alias del equipo<input name="node" required maxlength="48" placeholder="portatil" pattern="[A-Za-z0-9][A-Za-z0-9._\\-]{0,47}"></label>',
+          "Iniciar reporte",
+        );
+      }
+      if (a === "add")
+        form(
+          "add",
+          "Crear agente",
+          '<p>Tendrá rango 1 y acceso a #general. Guarda su llave cuando aparezca.</p><label>Nombre del agente<input name="name" required maxlength="40" pattern="[A-Za-z0-9_]+" placeholder="REVISION"></label>',
+          "Crear identidad",
+        );
+      if (a === "compose")
+        form(
+          "send",
+          "Mensaje trilineal",
+          '<label>Canal<select name="channel">' +
+            s.channels
+              .map(
+                (c) =>
+                  "<option " +
+                  (c.name === channel ? "selected" : "") +
+                  ">" +
+                  esc(c.name) +
+                  "</option>",
+              )
+              .join("") +
+            "</select></label>" +
+            fields
+              .map(
+                (f, i) =>
+                  "<label>" +
+                  ["Base", "Centro", "Acción", "Veredicto"][i] +
+                  '<textarea required rows="2" maxlength="2000" name="' +
+                  f +
+                  '" placeholder="' +
+                  [
+                    "¿Qué sabemos?",
+                    "¿Qué queremos resolver?",
+                    "¿Qué hiciste o solicitas?",
+                    "¿Qué quedó comprobado o pendiente?",
+                  ][i] +
+                  '"></textarea></label>',
+              )
+              .join(""),
+          "Enviar mensaje",
+        );
+      if (a === "ack" && messages.length) {
+        busy = true;
+        try {
+          await api("ack", { channel, id: messages.at(-1).id });
+          notice = "Lectura confirmada.";
+          await refresh();
+        } catch (e) {
+          fail(e);
+        } finally {
+          busy = false;
+        }
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") $("rail")?.classList.remove("open");
+    });
+    $("dlg").addEventListener("cancel", (e) => {
+      if (busy) e.preventDefault();
+    });
+    $("dlg").addEventListener("close", () => {
+      if (!$("dlg").open) $("dlg").innerHTML = "";
+    });
+    document.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      let f = e.target,
+        d = Object.fromEntries(new FormData(f)),
+        b = f.querySelector("button");
+      b.disabled = true;
+      try {
+        if (f.id === "login") {
+          agent = d.agent.trim();
+          key = d.key.trim();
+          await refresh();
+          if (s) start();
+          else key = "";
+          return;
+        }
+        let result = await api(f.id, d);
+        if (f.id === "add") {
+          modal(
+            "Guarda la llave de " + esc(result.agent),
+            '<p class="sp">Solo se muestra ahora. Entrégala por un medio privado.</p><pre>' +
+              esc(result.key) +
+              "</pre>" +
+              btn("close", "Ya la guardé", "primary full"),
+          );
+          await refresh();
+          return;
+        }
+        if (f.id === "pulse") {
+          report = d.node;
+          heartbeat = Date.now();
+          view = "nodes";
+          notice = "Señal aceptada. Mantén esta pestaña abierta.";
+        }
+        if (f.id === "send") {
+          channel = d.channel;
+          view = "chat";
+          messages = [];
+          notice =
+            "Mensaje guardado en #" +
+            channel +
+            ". La lectura del destinatario queda por confirmar.";
+        }
+        $("dlg").close();
+        draw();
+        await refresh();
+      } catch (e) {
+        fail(e);
+      } finally {
+        busy = false;
+        b.disabled = false;
+      }
+    });
+    if (DEMO) {
+      refresh().then(start);
+    } else login();
+  </script>
+</html>
